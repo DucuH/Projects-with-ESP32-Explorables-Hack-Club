@@ -22,16 +22,13 @@ export default function Hero() {
       </section>
       <section className="ticker" aria-label="What you can build">
         <div className="ticker-track">
-          <div className="ticker-group">
-            <span>MAKE IT SENSE</span><b aria-hidden="true">✳</b>
-            <span>MAKE IT CONNECT</span><b aria-hidden="true">✳</b>
-            <span>MAKE IT YOURS</span><b aria-hidden="true">✳</b>
-          </div>
-          <div className="ticker-group" aria-hidden="true">
-            <span>MAKE IT SENSE</span><b>✳</b>
-            <span>MAKE IT CONNECT</span><b>✳</b>
-            <span>MAKE IT YOURS</span><b>✳</b>
-          </div>
+          {Array.from({ length: 6 }, (_, groupIndex) => (
+            <div className="ticker-group" key={groupIndex} aria-hidden={groupIndex > 0}>
+              <span>MAKE IT SENSE</span><b aria-hidden="true">✳</b>
+              <span>MAKE IT CONNECT</span><b aria-hidden="true">✳</b>
+              <span>MAKE IT YOURS</span><b aria-hidden="true">✳</b>
+            </div>
+          ))}
         </div>
       </section>
     </>
