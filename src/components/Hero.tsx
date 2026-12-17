@@ -16,12 +16,23 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-visual">
-          <img className="hero-board-photo" src={`${import.meta.env.BASE_URL}images/esp32-board.png`} alt="ESP32 development board on a white background" />
+          <img className="hero-board-photo" src={`${import.meta.env.BASE_URL}images/esp32-board.png`} alt="ESP32 development board with pin headers and USB connector" />
         </div>
         <div className="hero-index"><span>01</span><span className="index-rule" /><span>03</span></div>
       </section>
       <section className="ticker" aria-label="What you can build">
-        <div className="ticker-track"><span>MAKE IT SENSE</span><b>✳</b><span>MAKE IT CONNECT</span><b>✳</b><span>MAKE IT YOURS</span><b>✳</b><span>MAKE IT SENSE</span><b>✳</b><span>MAKE IT CONNECT</span><b>✳</b><span>MAKE IT YOURS</span><b>✳</b></div>
+        <div className="ticker-track">
+          <div className="ticker-group">
+            <span>MAKE IT SENSE</span><b aria-hidden="true">✳</b>
+            <span>MAKE IT CONNECT</span><b aria-hidden="true">✳</b>
+            <span>MAKE IT YOURS</span><b aria-hidden="true">✳</b>
+          </div>
+          <div className="ticker-group" aria-hidden="true">
+            <span>MAKE IT SENSE</span><b>✳</b>
+            <span>MAKE IT CONNECT</span><b>✳</b>
+            <span>MAKE IT YOURS</span><b>✳</b>
+          </div>
+        </div>
       </section>
     </>
   );
