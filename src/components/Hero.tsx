@@ -16,7 +16,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-visual">
-          <img className="hero-board-photo" src="/images/esp32-board.png" alt="ESP32 development board on a white background" />
+          <img className="hero-board-photo" src={`${import.meta.env.BASE_URL}images/esp32-board.png`} alt="ESP32 development board on a white background" />
         </div>
         <div className="hero-index"><span>01</span><span className="index-rule" /><span>03</span></div>
       </section>
