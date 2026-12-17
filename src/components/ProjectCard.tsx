@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "../types";
 
 interface ProjectCardProps {
@@ -7,9 +8,31 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const difficulty = project.difficulty ?? "Starter";
+  const cardRef = useRef<HTMLElementTagNameMap["article"] | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setIsVisible(true);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <article className="project-card">
+    <article ref={cardRef} className={`project-card${isVisible ? " is-visible" : ""}`}>
       <div className="card-image">
         <img src={project.image} alt={project.alt} loading="lazy" />
         <span className="project-number">BUILD {project.number}</span>
